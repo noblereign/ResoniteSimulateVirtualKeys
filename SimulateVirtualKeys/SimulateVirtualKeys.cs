@@ -27,7 +27,7 @@ public class SimulateVirtualKeys : ResoniteMod {
 	}
 
 
-	[HarmonyPatch(typeof(DynamicImpulseHelper), "TriggerDynamicImpulse")]
+	[HarmonyPatch(typeof(DynamicImpulseHelper), "TriggerDynamicImpulse", typeof(Slot), typeof(string), typeof(bool), typeof(FrooxEngineContext))]
 	class DynamicImpulseHelper_TriggerDynamicImpulse_Patch {
 		static void Postfix(DynamicImpulseHelper __instance, Slot hierarchy, string tag, bool excludeDisabled, FrooxEngineContext sourceContext = null) {
 			if (!Config!.GetValue(Enabled)) return;
